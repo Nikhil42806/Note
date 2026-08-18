@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUSB Academic Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { 
+      font-family: 'Plus Jakarta Sans', sans-serif; 
+      overflow-x: hidden;
+      background-color: #020617;
+      color: #ffffff;
+    }
+
+    .cinema-container { perspective: 1200px; display: flex; justify-content: center; flex-wrap: wrap; }
+    
+    .letter {
+      display: inline-block;
+      opacity: 0;
+      animation: slowmoFly 2s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    }
+
+    @keyframes slowmoFly {
+      0% { opacity: 0; transform: translate3d(var(--x), var(--y), -300px) scale(0.5); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .title-glow {
+      text-shadow: 0 0 25px rgba(255, 255, 255, 0.9), 0 0 40px rgba(99, 102, 241, 0.9);
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 1));
+    }
+
+    .news-card {
+      transition: all 0.3s ease;
+    }
+    .news-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(99, 102, 241, 0.8);
+    }
+
+    .hub-badge {
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+      box-shadow: 0 0 15px rgba(79, 70, 229, 0.4);
+    }
+
+    .cusb-logo-container {
+      width: 44px;
+      height: 44px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+      flex-shrink: 0;
+    }
+
+    .cusb-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 2px;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(236, 72, 153, 0.4); }
+      50% { box-shadow: 0 0 25px rgba(236, 72, 153, 0.8); }
+    }
+    .pharmacy-special-card {
+      animation: pulseGlow 3s infinite;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(88, 28, 135, 0.25) 100%);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-3.5 flex justify-between items-center">
+      
+      <!-- CUSB Logo at Left + Title -->
+      <div class="flex items-center space-x-3.5">
+        <div class="cusb-logo-container">
+          <img src="https://upload.wikimedia.org/wikipedia/en/2/22/Central_University_of_South_Bihar_logo.png" alt="CUSB Logo" class="cusb-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <span style="display:none;" class="text-slate-950 font-black text-xs">CUSB</span>
+        </div>
+        <div>
+          <h1 class="text-base font-black tracking-tight text-white flex items-center gap-1.5 drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]">
+            CENTRAL UNIVERSITY OF SOUTH BIHAR <span class="text-xs bg-indigo-600/40 text-indigo-200 px-2 py-0.5 rounded-full border border-indigo-400/60 font-black">CUSB Hub</span>
+          </h1>
+          <p class="text-xs text-white font-black tracking-wide drop-shadow-[0_0_6px_rgba(255,255,255,0.7)]">Official Academic & Notes Portal</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openUploadModal()" 
+           class="hub-badge text-white text-xs md:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-lg flex items-center gap-1.5 cursor-pointer hover:scale-105">
+          <span>+</span> Submit Notes
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-6 pt-8 pb-16 flex-1 w-full">
+    
+    <!-- Hero Section -->
+    <div class="text-center space-y-4 mb-8">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-white text-xs font-black shadow-inner">
+        <div class="w-4 h-4 bg-white rounded-full flex items-center justify-center overflow-hidden p-0.5">
+          <img src="https://upload.wikimedia.org/wikipedia/en/2/22/Central_University_of_South_Bihar_logo.png" class="w-full h-full object-contain" alt="CUSB" onerror="this.style.display='none'">
+        </div>
+        <span class="tracking-wide">CENTRAL UNIVERSITY OF SOUTH BIHAR (CUSB)</span>
+      </div>
+
+      <!-- Animated Title Screen -->
+      <div class="cinema-container pt-1 pb-1">
+        <h2 id="animated-title" class="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight leading-tight title-glow">
+        </h2>
+        <p class="text-white font-black text-xs sm:text-sm mt-2 tracking-widest uppercase drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]">
+          Centralized Notes & Question Bank System
+        </p>
+      </div>
+
+      <p class="text-slate-100 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed font-bold">
+        Select your department and course below to access notes, practical manuals, assignments, syllabi, and previous year exam questions (PYQs).
+      </p>
+    </div>
+
+    <!-- HOME PAGE TOP DYNAMIC CONTENT -->
+    <div id="home-top-content" class="space-y-6 max-w-5xl mx-auto mb-10">
+      
+      <!-- LATEST UPDATE BANNER -->
+      <div class="bg-slate-900 border border-indigo-500/40 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+        <div class="flex items-center gap-3.5">
+          <span class="text-xl p-2.5 bg-indigo-600/20 rounded-xl border border-indigo-500/30 shrink-0">📢</span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h4 class="text-[11px] font-black text-indigo-300 uppercase tracking-wider">Latest Update</h4>
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-[9px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">UPDATED</span>
+            </div>
+            <p class="text-xs text-white font-bold mt-0.5">Pharmacognosy Chapter-1 notes added successfully under 1st Year Notes.</p>
+          </div>
+        </div>
+        <button onclick="selectDepartment('Pharmacy (D.Pharm / B.Pharm)')" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl transition shadow-md whitespace-nowrap cursor-pointer w-full sm:w-auto text-center">
+          View Materials →
+        </button>
+      </div>
+
+      <!-- IMPORTANT NEWS & ANNOUNCEMENTS -->
+      <div class="bg-slate-900 border border-slate-800 p-4 sm:p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+            <span>📰</span> Important News & Announcements
+          </h3>
+          <span class="text-[10px] text-emerald-400 font-semibold bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">● Live Updates</span>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+          
+          <!-- PHARMACY DAY SPECIAL HIGHLIGHT -->
+          <div class="news-card pharmacy-special-card border border-pink-500/50 p-3.5 rounded-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[9px] font-black bg-pink-500/30 text-pink-300 px-2 py-0.5 rounded border border-pink-500/40 animate-pulse">🎭 25 AUG</span>
+                <span class="text-[10px] text-pink-400 font-bold">Special</span>
+              </div>
+              <h5 class="text-xs font-bold text-white flex items-center gap-1">
+                <span>💊</span> World Pharmacy Day Natak!
+              </h5>
+              <p class="text-[10px] text-pink-200/90 mt-1 font-bold leading-relaxed">
+                Exciting <strong class="text-white underline">Nukkad Natak</strong> performance by Pharmacy students on 25th August at the University Auditorium! Join us. 🎉
+              </p>
+            </div>
+            <span class="text-[9px] text-pink-300 font-extrabold mt-3 pt-2 border-t border-pink-900/40 flex items-center gap-1">
+              <span>📍</span> University Auditorium
+            </span>
+          </div>
+
+          <div class="news-card bg-slate-950 border border-slate-800 p-3.5 rounded-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[9px] font-black bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded border border-indigo-500/30">EXAMS</span>
+                <span class="text-[10px] text-slate-400 font-semibold">New</span>
+              </div>
+              <h5 class="text-xs font-bold text-white">Mid-Semester Exam Schedule</h5>
+              <p class="text-[10px] text-slate-300 mt-1 font-semibold leading-relaxed">Check department notice boards for upcoming test dates.</p>
+            </div>
+            <span class="text-[9px] text-slate-400 font-bold mt-3 pt-2 border-t border-slate-900">📅 Updated Today</span>
+          </div>
+
+          <div class="news-card bg-slate-950 border border-slate-800 p-3.5 rounded-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[9px] font-black bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded border border-sky-500/30">NOTICE</span>
+                <span class="text-[10px] text-slate-400 font-semibold">Info</span>
+              </div>
+              <h5 class="text-xs font-bold text-white">Practical Lab Manuals</h5>
+              <p class="text-[10px] text-slate-300 mt-1 font-semibold leading-relaxed">New practical record files uploaded for Pharmacy & Science.</p>
+            </div>
+            <span class="text-[9px] text-slate-400 font-bold mt-3 pt-2 border-t border-slate-900">🧪 Lab Section</span>
+          </div>
+
+          <div class="news-card bg-slate-950 border border-slate-800 p-3.5 rounded-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[9px] font-black bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded border border-amber-500/30">DEADLINE</span>
+                <span class="text-[10px] text-slate-400 font-semibold">Alert</span>
+              </div>
+              <h5 class="text-xs font-bold text-white">Assignment Submission</h5>
+              <p class="text-[10px] text-slate-300 mt-1 font-semibold leading-relaxed">Submit hard copies to respective faculty before due date.</p>
+            </div>
+            <span class="text-[9px] text-slate-400 font-bold mt-3 pt-2 border-t border-slate-900">⏰ This Week</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- NAVIGATION BREADCRUMB -->
+    <div id="breadcrumb" class="mt-6 hidden items-center gap-2 text-xs text-slate-300 border-b border-slate-800 pb-3 font-bold">
+      <button onclick="resetToDepartments()" class="hover:text-indigo-400">Departments</button>
+      <span id="crumb1" class="hidden">/ <span id="crumbDept" class="text-white"></span></span>
+      <span id="crumbSubDept" class="hidden">/ <span id="crumbSubDeptName" class="text-indigo-300"></span></span>
+      <span id="crumbYear" class="hidden">/ <span id="crumbYearName" class="text-sky-300"></span></span>
+      <span id="crumb2" class="hidden">/ <span id="crumbCategory" class="text-indigo-400"></span></span>
+    </div>
+
+    <!-- STEP 1: DEPARTMENTS & ALL COURSES -->
+    <div id="step-departments" class="mt-2">
+      <h3 class="text-center text-xs font-extrabold uppercase tracking-wider text-slate-200 mb-5">Select Department & Course</h3>
+      
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-3.5 max-w-5xl mx-auto">
+        
+        <!-- Pharmacy -->
+        <div onclick="selectDepartment('Pharmacy (D.Pharm / B.Pharm)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">💊</div>
+          <h4 class="text-xs font-black text-white leading-tight">Pharmacy</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">Diploma / Masters / PhD</p>
+        </div>
+
+        <!-- Agriculture -->
+        <div onclick="selectDepartment('Agriculture (B.Sc Hons)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">🌾</div>
+          <h4 class="text-xs font-black text-white leading-tight">Agriculture</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">B.Sc. (Hons.) Agri</p>
+        </div>
+
+        <!-- Computer Science -->
+        <div onclick="selectDepartment('Computer Science (B.Tech / BCA / MCA)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">💻</div>
+          <h4 class="text-xs font-black text-white leading-tight">Computer Science</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">B.Tech / BCA / MCA</p>
+        </div>
+
+        <!-- Law Studies -->
+        <div onclick="selectDepartment('Law Studies (BA.LL.B / LL.M)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">⚖️</div>
+          <h4 class="text-xs font-black text-white leading-tight">Law Studies</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">BA.LL.B / LL.M</p>
+        </div>
+
+        <!-- Mass Communication -->
+        <div onclick="selectDepartment('Mass Communication (BJMC / MJMC)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">🎙️</div>
+          <h4 class="text-xs font-black text-white leading-tight">Mass Comm</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">BJMC / MJMC</p>
+        </div>
+
+        <!-- Biotechnology -->
+        <div onclick="selectDepartment('Biotechnology (B.Sc / M.Sc Biotech)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">🧬</div>
+          <h4 class="text-xs font-black text-white leading-tight">Biotechnology</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">B.Sc / M.Sc Biotech</p>
+        </div>
+
+        <!-- Physics -->
+        <div onclick="selectDepartment('Physics (B.Sc / M.Sc Physics)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">⚛️</div>
+          <h4 class="text-xs font-black text-white leading-tight">Physics</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">B.Sc / M.Sc Physics</p>
+        </div>
+
+        <!-- Management -->
+        <div onclick="selectDepartment('Management (MBA / BBA)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">📊</div>
+          <h4 class="text-xs font-black text-white leading-tight">Management</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">MBA / BBA</p>
+        </div>
+
+        <!-- Mathematics -->
+        <div onclick="selectDepartment('Mathematics (B.Sc / M.Sc Math)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">📐</div>
+          <h4 class="text-xs font-black text-white leading-tight">Mathematics</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">B.Sc / M.Sc Math</p>
+        </div>
+
+        <!-- English -->
+        <div onclick="selectDepartment('English (BA / MA English)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">📖</div>
+          <h4 class="text-xs font-black text-white leading-tight">English</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">BA / MA English</p>
+        </div>
+
+        <!-- Chemistry -->
+        <div onclick="selectDepartment('Chemistry (B.Sc / M.Sc Chemistry)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">🧪</div>
+          <h4 class="text-xs font-black text-white leading-tight">Chemistry</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">B.Sc / M.Sc Chemistry</p>
+        </div>
+
+        <!-- Commerce -->
+        <div onclick="selectDepartment('Commerce (M.Com / B.Com)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">💼</div>
+          <h4 class="text-xs font-black text-white leading-tight">Commerce</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">M.Com / B.Com</p>
+        </div>
+
+        <!-- Economics -->
+        <div onclick="selectDepartment('Economics (BA / MA Economics)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">📈</div>
+          <h4 class="text-xs font-black text-white leading-tight">Economics</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">BA / MA Economics</p>
+        </div>
+
+        <!-- Political Science -->
+        <div onclick="selectDepartment('Political Science (BA / MA Pol Sci)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">🏛️</div>
+          <h4 class="text-xs font-black text-white leading-tight">Political Science</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">BA / MA Pol Sci</p>
+        </div>
+
+        <!-- Sociology -->
+        <div onclick="selectDepartment('Sociology (BA / MA Sociology)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">🌐</div>
+          <h4 class="text-xs font-black text-white leading-tight">Sociology</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">BA / MA Sociology</p>
+        </div>
+
+        <!-- Education (B.Ed / M.Ed) -->
+        <div onclick="selectDepartment('Education (B.Ed / M.Ed)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-9 h-9 bg-indigo-600/20 border border-indigo-500/30 rounded-xl flex items-center justify-center mx-auto mb-2.5 text-base group-hover:bg-indigo-600 text-white transition">🎓</div>
+          <h4 class="text-xs font-black text-white leading-tight">Education</h4>
+          <p class="text-[10px] text-slate-300 mt-1 font-bold">B.Ed / M.Ed</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- STEP 1.5: PHARMACY SUB-LEVEL OPTIONS -->
+    <div id="step-pharmacy-sub" class="mt-8 hidden">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-sm font-black uppercase tracking-wider text-white">Select Pharmacy Program Level</h3>
+        <button onclick="resetToDepartments()" class="text-xs text-indigo-400 hover:underline font-extrabold">← Change Department</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto">
+        <div onclick="selectPharmacySubLevel('Diploma in Pharmacy (D.Pharm)')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-6 rounded-2xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-12 h-12 bg-indigo-600/20 border border-indigo-500/30 rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl group-hover:bg-indigo-600 text-white transition">📜</div>
+          <h4 class="text-base font-black text-white">1. Diploma</h4>
+          <p class="text-xs text-indigo-300 font-bold mt-1">D.Pharm Program</p>
+          <p class="text-[11px] text-slate-400 mt-2">1st Year & 2nd Year materials available.</p>
+        </div>
+
+        <div onclick="selectPharmacySubLevel('Masters in Pharmacy (M.Pharm)')" class="bg-slate-900 border border-slate-800 hover:border-amber-500/50 p-6 rounded-2xl cursor-pointer transition hover:scale-[1.02] text-center group relative overflow-hidden">
+          <span class="absolute top-3 right-3 text-[9px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded">SOON</span>
+          <div class="w-12 h-12 bg-amber-600/20 border border-amber-500/30 rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl group-hover:bg-amber-600 text-white transition">🎓</div>
+          <h4 class="text-base font-black text-white">2. Masters</h4>
+          <p class="text-xs text-amber-400 font-bold mt-1">M.Pharm Program</p>
+          <p class="text-[11px] text-slate-400 mt-2">Coming Soon - Content updating shortly.</p>
+        </div>
+
+        <div onclick="selectPharmacySubLevel('Ph.D. in Pharmacy')" class="bg-slate-900 border border-slate-800 hover:border-purple-500/50 p-6 rounded-2xl cursor-pointer transition hover:scale-[1.02] text-center group relative overflow-hidden">
+          <span class="absolute top-3 right-3 text-[9px] font-black bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded">SOON</span>
+          <div class="w-12 h-12 bg-purple-600/20 border border-purple-500/30 rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl group-hover:bg-purple-600 text-white transition">🔬</div>
+          <h4 class="text-base font-black text-white">3. Ph.D.</h4>
+          <p class="text-[11px] text-slate-400 mt-2">Doctoral Research</p>
+          <p class="text-[11px] text-slate-400 mt-2">Coming Soon - Content updating shortly.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 1.6: DIPLOMA YEAR SELECTION -->
+    <div id="step-diploma-year" class="mt-8 hidden">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-sm font-black uppercase tracking-wider text-white">Select Diploma Year</h3>
+        <button onclick="backToPharmacySubLevel()" class="text-xs text-indigo-400 hover:underline font-extrabold">← Back to Programs</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+        <div onclick="selectDiplomaYear('1st Year')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-6 rounded-2xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-12 h-12 bg-indigo-600/20 border border-indigo-500/30 rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl group-hover:bg-indigo-600 text-white transition">📖</div>
+          <h4 class="text-base font-black text-white">1st Year D.Pharm</h4>
+          <p class="text-xs text-slate-300 mt-1 font-semibold">Access 1st year subjects, notes & chapter files.</p>
+        </div>
+
+        <div onclick="selectDiplomaYear('2nd Year')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500 p-6 rounded-2xl cursor-pointer transition hover:scale-[1.02] text-center group">
+          <div class="w-12 h-12 bg-indigo-600/20 border border-indigo-500/30 rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl group-hover:bg-indigo-600 text-white transition">📚</div>
+          <h4 class="text-base font-black text-white">2nd Year D.Pharm</h4>
+          <p class="text-xs text-slate-300 mt-1 font-semibold">Blank / Coming Soon for separate 2nd year syllabus.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOME PAGE BOTTOM DETAILS -->
+    <div id="home-extra-content" class="mt-12 space-y-5 max-w-5xl mx-auto border-t border-slate-800 pt-8">
+      <h3 class="text-center text-xs font-extrabold uppercase tracking-wider text-slate-200 mb-3">Portal Highlights & Services</h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
+          <span class="text-lg">⚡</span>
+          <h4 class="text-xs font-extrabold text-white mt-1.5">Verified Content</h4>
+          <p class="text-[11px] text-slate-300 mt-1 font-semibold">All notes, practical manuals and syllabi are cross-verified with official CUSB course guidelines.</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
+          <span class="text-lg">📂</span>
+          <h4 class="text-xs font-extrabold text-white mt-1.5">Instant Previews</h4>
+          <p class="text-[11px] text-slate-300 mt-1 font-semibold">Directly view PDF documents within the browser without downloading unnecessary files.</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl">
+          <span class="text-lg">🤝</span>
+          <h4 class="text-xs font-extrabold text-white mt-1.5">Student Peer Sharing</h4>
+          <p class="text-[11px] text-slate-300 mt-1 font-semibold">Submit your handwritten or typed study material to help fellow classmates excel in exams.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: CATEGORY SELECTION -->
+    <div id="step-categories" class="mt-8 hidden">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-sm font-black uppercase tracking-wider text-white">Choose Resource Category</h3>
+        <button onclick="backToCourseSelection()" class="text-xs text-indigo-400 hover:underline font-extrabold">← Back</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div onclick="selectCategory('Notes')" class="bg-slate-900 border border-slate-800 hover:border-emerald-500/60 p-5 rounded-2xl cursor-pointer transition hover:scale-[1.02]">
+          <span class="text-2xl">📚</span>
+          <h4 class="text-sm font-black text-white mt-3">1. Notes</h4>
+          <p class="text-[11px] text-slate-300 mt-1 font-semibold">Subject lecture notes & chapters.</p>
+        </div>
+
+        <div onclick="selectCategory('Practical')" class="bg-slate-900 border border-slate-800 hover:border-sky-500/60 p-5 rounded-2xl cursor-pointer transition hover:scale-[1.02]">
+          <span class="text-2xl">🧪</span>
+          <h4 class="text-sm font-black text-white mt-3">2. Practical</h4>
+          <p class="text-[11px] text-slate-300 mt-1">Lab manuals & files.</p>
+        </div>
+
+        <div onclick="selectCategory('Assignment')" class="bg-slate-900 border border-slate-800 hover:border-amber-500/60 p-5 rounded-2xl cursor-pointer transition hover:scale-[1.02]">
+          <span class="text-2xl">📝</span>
+          <h4 class="text-sm font-black text-white mt-3">3. Assignment</h4>
+          <p class="text-[11px] text-slate-300 mt-1">Question sets & tasks.</p>
+        </div>
+
+        <div onclick="selectCategory('Syllabus')" class="bg-slate-900 border border-slate-800 hover:border-indigo-500/60 p-5 rounded-2xl cursor-pointer transition hover:scale-[1.02]">
+          <span class="text-2xl">📋</span>
+          <h4 class="text-sm font-black text-white mt-3">4. Syllabus</h4>
+          <p class="text-[11px] text-slate-300 mt-1">Official course guide.</p>
+        </div>
+
+        <div onclick="selectCategory('PYQ')" class="bg-slate-900 border border-slate-800 hover:border-purple-500/60 p-5 rounded-2xl cursor-pointer transition hover:scale-[1.02]">
+          <span class="text-2xl">❓</span>
+          <h4 class="text-sm font-black text-white mt-3">5. PYQ</h4>
+          <p class="text-[11px] text-slate-300 mt-1">Previous Year Papers.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: SUBJECTS & RESOURCES LIST -->
+    <div id="step-subjects" class="mt-8 hidden">
+      <div class="flex items-center justify-between mb-6">
+        <h3 id="subjectSectionTitle" class="text-sm font-black uppercase tracking-wider text-white">Select Subject</h3>
+        <button onclick="backToCategories()" class="text-xs text-indigo-400 hover:underline font-extrabold">← Back to Categories</button>
+      </div>
+
+      <div id="subjects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamically populated subjects list -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800 bg-slate-950 py-10 mt-16 text-slate-300 text-xs">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h4 class="text-white font-black text-sm mb-2 flex items-center gap-1.5">
+          CENTRAL UNIVERSITY OF SOUTH BIHAR <span class="text-indigo-400">HUB</span>
+        </h4>
+        <p class="text-[11px] text-slate-300 leading-relaxed font-semibold">
+          Centralized academic repository designed for students of the Central University of South Bihar.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-extrabold text-xs uppercase tracking-wider mb-3">Quick Navigation</h4>
+        <ul class="space-y-2 text-[11px] font-semibold">
+          <li><button onclick="resetToDepartments()" class="hover:text-indigo-400 transition">Departments & Courses</button></li>
+          <li><button onclick="openUploadModal()" class="hover:text-indigo-400 transition">Submit Study Notes</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-extrabold text-xs uppercase tracking-wider mb-3">Contact Developer</h4>
+        <ul class="space-y-2 text-[11px] font-semibold">
+          <li class="flex items-center gap-2">
+            <span>💬</span> 
+            <span>WhatsApp: <a href="https://wa.me/916238121210" target="_blank" class="text-emerald-400 font-bold hover:underline">+91 62381-21210</a></span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span>✉️</span> 
+            <span>Email: <a href="mailto:kumarnikhil42806@gmail.com" class="text-indigo-400 font-bold hover:underline">kumarnikhil42806@gmail.com</a></span>
+          </li>
+          <li class="text-slate-300 text-[10px] mt-1 font-semibold">Central University of South Bihar, Gaya, Bihar</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 pt-6 mt-8 border-t border-slate-900 text-center text-[10px] text-slate-400 font-bold">
+      &copy; 2026 CUSB Academic Hub. Developed with dedication for CUSB students.
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+  <div id="pdfModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm hidden justify-center items-center z-50 p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-4xl w-full h-[85vh] shadow-2xl flex flex-col overflow-hidden relative">
+      <div class="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-900">
+        <h4 id="pdfModalTitle" class="text-sm font-black text-white">PDF Preview</h4>
+        <button onclick="closePdfPreview()" class="text-slate-200 hover:text-white text-lg font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="flex-1 bg-slate-950"><iframe id="pdfIframe" src="" class="w-full h-full border-0"></iframe></div>
+    </div>
+  </div>
+
+  <div id="uploadModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm hidden justify-center items-center z-50 p-4">
+    <div class="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-2xl max-w-md w-full shadow-2xl relative">
+      <button onclick="closeUploadModal()" class="absolute top-4 right-4 text-slate-200 hover:text-white text-xl font-bold cursor-pointer">✕</button>
+      <div class="mb-6"><h3 class="text-xl font-black text-white">Submit Study Resource</h3></div>
+      
+      <!-- FormSubmit Configuration for kumarnikhil42806@gmail.com -->
+      <form action="https://formsubmit.co/kumarnikhil42806@gmail.com" method="POST" class="space-y-4">
+        <!-- Disable Captcha for smooth submission -->
+        <input type="hidden" name="_captcha" value="false">
+        <!-- Custom Success Page or redirect back -->
+        <input type="hidden" name="_template" value="table">
+        
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1">Subject Name</label>
+          <input type="text" name="Subject_Name" required placeholder="e.g., Pharmaceutics" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-indigo-500 font-semibold">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1">Resource Type</label>
+          <select name="Resource_Type" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-indigo-500 font-semibold">
+            <option value="notes">Notes</option>
+            <option value="practical">Practical</option>
+            <option value="assignment">Assignment</option>
+            <option value="syllabus">Syllabus</option>
+            <option value="pyq">PYQ</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-200 mb-1">Drive Link</label>
+          <input type="url" name="Drive_Link" required placeholder="https://drive.google.com/..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-indigo-500 font-semibold">
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-lg mt-2 cursor-pointer">Submit Resource 🚀</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const titleText = "CENTRAL UNIVERSITY OF SOUTH BIHAR";
+    const container = document.getElementById('animated-title');
+    
+    if (container) {
+      titleText.split('').forEach((char, index) => {
+        const span = document.createElement('span');
+        span.className = 'letter';
+        span.innerText = char === ' ' ? '\u00A0' : char;
+        const x = (Math.random() - 0.5) * 600;
+        const y = (Math.random() - 0.5) * 600;
+        span.style.setProperty('--x', `${x}px`);
+        span.style.setProperty('--y', `${y}px`);
+        span.style.animationDelay = `${index * 0.06}s`;
+        container.appendChild(span);
+      });
+    }
+
+    let selectedDeptName = "";
+    let selectedSubLevelName = "";
+    let selectedYearName = "";
+    let selectedCatName = "";
+
+    function selectDepartment(deptName) {
+      selectedDeptName = deptName;
+      document.getElementById('step-departments').classList.add('hidden');
+      document.getElementById('home-top-content').classList.add('hidden');
+      document.getElementById('home-extra-content').classList.add('hidden');
+      
+      document.getElementById('breadcrumb').classList.remove('hidden');
+      document.getElementById('breadcrumb').classList.add('flex');
+      document.getElementById('crumb1').classList.remove('hidden');
+      document.getElementById('crumbDept').innerText = deptName;
+
+      if (deptName.includes('Pharmacy')) {
+        document.getElementById('step-pharmacy-sub').classList.remove('hidden');
+      } else {
+        selectedSubLevelName = deptName;
+        selectedYearName = "";
+        document.getElementById('crumbSubDept').classList.remove('hidden');
+        document.getElementById('crumbSubDeptName').innerText = deptName;
+        document.getElementById('step-categories').classList.remove('hidden');
+      }
+    }
+
+    function selectPharmacySubLevel(subLevel) {
+      selectedSubLevelName = subLevel;
+      document.getElementById('step-pharmacy-sub').classList.add('hidden');
+      document.getElementById('crumbSubDept').classList.remove('hidden');
+      document.getElementById('crumbSubDeptName').innerText = subLevel;
+
+      if (subLevel.includes('Diploma')) {
+        document.getElementById('step-diploma-year').classList.remove('hidden');
+      } else {
+        selectedYearName = "";
+        document.getElementById('step-categories').classList.remove('hidden');
+      }
+    }
+
+    function selectDiplomaYear(year) {
+      selectedYearName = year;
+      document.getElementById('step-diploma-year').classList.add('hidden');
+      document.getElementById('crumbYear').classList.remove('hidden');
+      document.getElementById('crumbYearName').innerText = year;
+      document.getElementById('step-categories').classList.remove('hidden');
+    }
+
+    function selectCategory(category) {
+      selectedCatName = category;
+      document.getElementById('step-categories').classList.add('hidden');
+      document.getElementById('step-subjects').classList.remove('hidden');
+      document.getElementById('crumb2').classList.remove('hidden');
+      document.getElementById('crumbCategory').innerText = category;
+      
+      let yearPrefix = selectedYearName ? ` (${selectedYearName})` : '';
+      document.getElementById('subjectSectionTitle').innerText = `${selectedSubLevelName}${yearPrefix} - ${category} Hub`;
+
+      renderSubjectsList();
+    }
+
+    function renderSubjectsList() {
+      const container = document.getElementById('subjects-container');
+      container.innerHTML = "";
+
+      if (selectedSubLevelName.includes('Masters') || selectedSubLevelName.includes('Ph.D.')) {
+        let card = document.createElement('div');
+        card.className = "bg-slate-900 border border-slate-800 hover:border-amber-500/50 rounded-2xl p-8 transition duration-300 text-center col-span-full";
+        card.innerHTML = `
+          <div class="text-4xl mb-3">🚧</div>
+          <h4 class="text-lg font-black text-white">Coming Soon!</h4>
+          <p class="text-xs text-slate-300 mt-2 font-semibold">Syllabus and study notes for ${selectedSubLevelName} (${selectedCatName}) are currently being prepared and will be uploaded soon.</p>
+          <button onclick="backToCategories()" class="mt-5 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl transition cursor-pointer">← Back to Categories</button>
+        `;
+        container.appendChild(card);
+        return;
+      }
+
+      if (selectedYearName === '2nd Year') {
+        let card = document.createElement('div');
+        card.className = "bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-8 transition duration-300 text-center col-span-full";
+        card.innerHTML = `
+          <div class="text-4xl mb-3">📂</div>
+          <h4 class="text-lg font-black text-white">2nd Year Syllabus & Subjects</h4>
+          <p class="text-xs text-slate-300 mt-2 font-semibold">2nd year syllabus is currently blank. New subjects and files for 2nd year will be updated here soon.</p>
+          <button onclick="backToCategories()" class="mt-5 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl transition cursor-pointer">← Back to Categories</button>
+        `;
+        container.appendChild(card);
+        return;
+      }
+
+      if (selectedDeptName.includes('Pharmacy')) {
+        let pharmacySubjects = [
+          { name: "1. Social Pharmacy", desc: "Community pharmacy, public health and health education materials." },
+          { name: "2. Pharmaceutics", desc: "Formulation science, dosage forms and pharmacy calculations." },
+          { name: "3. Pharmaceutical Chemistry", desc: "Inorganic, organic and medicinal chemistry concepts." },
+          { name: "4. Human Anatomy & Physiology", desc: "Study of human body structures, organs and physiological functions." },
+          { name: "5. Pharmacognosy", desc: "Study of crude drugs from natural plant and animal sources." }
+        ];
+
+        pharmacySubjects.forEach((sub, index) => {
+          let card = document.createElement('div');
+          card.className = "bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-6 transition duration-300 flex flex-col justify-between";
+          
+          let contentHtml = `
+            <div>
+              <h4 class="text-base font-black text-white">${sub.name}</h4>
+              <p class="text-xs text-slate-300 mt-1 font-semibold">${sub.desc}</p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-slate-800">
+          `;
+
+          if (selectedCatName === 'Notes' && sub.name.includes('Pharmacognosy')) {
+            let viewUrl = "https://drive.google.com/file/d/1s7M7YIj0QPvSlIJCzMjl0WIdQtu7Y1vj/preview";
+            let downloadUrl = "https://drive.google.com/file/d/1s7M7YIj0QPvSlIJCzMjl0WIdQtu7Y1vj/view?usp=drivesdk";
+
+            contentHtml += `
+              <div class="space-y-2">
+                <button onclick="toggleChapterList('pharma-chapters-${index}')" class="w-full flex justify-between items-center text-xs bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+                  <span>📂 View Chapters (1 Available)</span>
+                  <span>▼</span>
+                </button>
+                <div id="pharma-chapters-${index}" class="hidden space-y-2 pt-2">
+                  <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-col gap-2">
+                    <span class="text-xs text-white font-bold leading-relaxed">Chapter 1: Definition, History, Present Status and Scope of Pharmacognosy</span>
+                    <div class="flex items-center gap-2 justify-end">
+                      <button onclick="openPdfModal('${viewUrl}', 'Pharmacognosy Chapter 1')" class="text-[11px] bg-indigo-600 text-white px-3 py-1 rounded-lg hover:bg-indigo-500 font-bold transition cursor-pointer">View PDF</button>
+                      <a href="${downloadUrl}" target="_blank" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1 rounded-lg font-bold transition">Download 📥</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          } else if (selectedCatName === 'Syllabus' && sub.name.includes('Social Pharmacy')) {
+            let viewUrl = "https://drive.google.com/file/d/1xvoJsnJr3IUQ7aYH4GI29LMKk2M0f9Ch/preview";
+            let downloadUrl = "https://drive.google.com/file/d/1xvoJsnJr3IUQ7aYH4GI29LMKk2M0f9Ch/view?usp=drivesdk";
+
+            contentHtml += `
+              <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                <span class="text-xs text-slate-100 font-bold">📄 Syllabus PDF</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="openPdfModal('${viewUrl}', '${sub.name} Syllabus')" class="text-[11px] bg-indigo-600 text-white px-2.5 py-1 rounded hover:bg-indigo-500 font-bold transition cursor-pointer">View</button>
+                  <a href="${downloadUrl}" target="_blank" download class="text-[11px] text-slate-300 hover:text-white font-bold">📥</a>
+                </div>
+              </div>
+            `;
+          } else if (selectedCatName === 'Syllabus' && sub.name.includes('Pharmacognosy')) {
+            let viewUrl = "https://drive.google.com/file/d/16lA1RI0qnmFjcnA_8hzbD0WHRUctNZsR/preview";
+            let downloadUrl = "https://drive.google.com/file/d/16lA1RI0qnmFjcnA_8hzbD0WHRUctNZsR/view?usp=drivesdk";
+
+            contentHtml += `
+              <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                <span class="text-xs text-slate-100 font-bold">📄 Syllabus PDF</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="openPdfModal('${viewUrl}', '${sub.name} Syllabus')" class="text-[11px] bg-indigo-600 text-white px-2.5 py-1 rounded hover:bg-indigo-500 font-bold transition cursor-pointer">View</button>
+                  <a href="${downloadUrl}" target="_blank" download class="text-[11px] text-slate-300 hover:text-white font-bold">📥</a>
+                </div>
+              </div>
+            `;
+          } else if (selectedCatName === 'Syllabus' && sub.name.includes('Pharmaceutical Chemistry')) {
+            let viewUrl = "https://drive.google.com/file/d/1PD89Z483xTfhGwjJo9z0dKNQo2R5AiWU/preview";
+            let downloadUrl = "https://drive.google.com/file/d/1PD89Z483xTfhGwjJo9z0dKNQo2R5AiWU/view?usp=drivesdk";
+
+            contentHtml += `
+              <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                <span class="text-xs text-slate-100 font-bold">📄 Syllabus PDF</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="openPdfModal('${viewUrl}', '${sub.name} Syllabus')" class="text-[11px] bg-indigo-600 text-white px-2.5 py-1 rounded hover:bg-indigo-500 font-bold transition cursor-pointer">View</button>
+                  <a href="${downloadUrl}" target="_blank" download class="text-[11px] text-slate-300 hover:text-white font-bold">📥</a>
+                </div>
+              </div>
+            `;
+          } else if (selectedCatName === 'Syllabus' && sub.name.includes('Pharmaceutics')) {
+            let viewUrl = "https://drive.google.com/file/d/1xop7xNHs-6olf4cXrOMBoWLptpjtIyNo/preview";
+            let downloadUrl = "https://drive.google.com/file/d/1xop7xNHs-6olf4cXrOMBoWLptpjtIyNo/view?usp=drivesdk";
+
+            contentHtml += `
+              <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                <span class="text-xs text-slate-100 font-bold">📄 Syllabus PDF</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="openPdfModal('${viewUrl}', '${sub.name} Syllabus')" class="text-[11px] bg-indigo-600 text-white px-2.5 py-1 rounded hover:bg-indigo-500 font-bold transition cursor-pointer">View</button>
+                  <a href="${downloadUrl}" target="_blank" download class="text-[11px] text-slate-300 hover:text-white font-bold">📥</a>
+                </div>
+              </div>
+            `;
+          } else if (selectedCatName === 'Syllabus' && sub.name.includes('Human Anatomy & Physiology')) {
+            let viewUrl = "https://drive.google.com/file/d/1bFNhxsFTk_GA5W4Qtm8EhmdrVBaqxOIH/preview";
+            let downloadUrl = "https://drive.google.com/file/d/1bFNhxsFTk_GA5W4Qtm8EhmdrVBaqxOIH/view?usp=drivesdk";
+
+            contentHtml += `
+              <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                <span class="text-xs text-slate-100 font-bold">📄 Syllabus PDF</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="openPdfModal('${viewUrl}', '${sub.name} Syllabus')" class="text-[11px] bg-indigo-600 text-white px-2.5 py-1 rounded hover:bg-indigo-500 font-bold transition cursor-pointer">View</button>
+                  <a href="${downloadUrl}" target="_blank" download class="text-[11px] text-slate-300 hover:text-white font-bold">📥</a>
+                </div>
+              </div>
+            `;
+          } else {
+            contentHtml += `
+              <p class="text-xs text-slate-400 font-semibold italic p-2 bg-slate-950 rounded-lg">${selectedCatName} files uploading soon...</p>
+            `;
+          }
+
+          contentHtml += `</div>`;
+          card.innerHTML = contentHtml;
+          container.appendChild(card);
+        });
+
+      } else {
+        let card = document.createElement('div');
+        card.className = "bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-6 transition duration-300";
+        card.innerHTML = `
+          <h4 class="text-base font-black text-white">1. Semester Subject Material</h4>
+          <p class="text-xs text-slate-300 mt-1 font-semibold">Access your official books, notes, and study files here.</p>
+          <div class="mt-4 pt-4 border-t border-slate-800">
+            <p class="text-xs text-slate-300 font-semibold italic p-2 bg-slate-950 rounded-lg">${selectedCatName} items updated for current semester...</p>
+          </div>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    function toggleChapterList(id) {
+      const el = document.getElementById(id);
+      if (el.classList.contains('hidden')) {
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    function backToCategories() {
+      document.getElementById('step-subjects').classList.add('hidden');
+      document.getElementById('step-categories').classList.remove('hidden');
+      document.getElementById('crumb2').classList.add('hidden');
+    }
+
+    function backToPharmacySubLevel() {
+      document.getElementById('step-diploma-year').classList.add('hidden');
+      document.getElementById('step-pharmacy-sub').classList.remove('hidden');
+      document.getElementById('crumbSubDept').classList.add('hidden');
+    }
+
+    function backToCourseSelection() {
+      document.getElementById('step-categories').classList.add('hidden');
+      document.getElementById('crumb2').classList.add('hidden');
+      document.getElementById('crumbYear').classList.add('hidden');
+      
+      if (selectedYearName) {
+        document.getElementById('step-diploma-year').classList.remove('hidden');
+      } else if (selectedSubLevelName.includes('Diploma')) {
+        document.getElementById('crumbSubDept').classList.add('hidden');
+        document.getElementById('step-pharmacy-sub').classList.remove('hidden');
+      } else {
+        document.getElementById('crumbSubDept').classList.add('hidden');
+        if (selectedDeptName.includes('Pharmacy')) {
+          document.getElementById('step-pharmacy-sub').classList.remove('hidden');
+        } else {
+          document.getElementById('step-departments').classList.remove('hidden');
+          document.getElementById('home-top-content').classList.remove('hidden');
+          document.getElementById('home-extra-content').classList.remove('hidden');
+          document.getElementById('breadcrumb').classList.add('hidden');
+          document.getElementById('crumb1').classList.add('hidden');
+        }
+      }
+    }
+
+    function resetToDepartments() {
+      document.getElementById('step-subjects').classList.add('hidden');
+      document.getElementById('step-categories').classList.add('hidden');
+      document.getElementById('step-diploma-year').classList.add('hidden');
+      document.getElementById('step-pharmacy-sub').classList.add('hidden');
+      document.getElementById('step-departments').classList.remove('hidden');
+      document.getElementById('home-top-content').classList.remove('hidden');
+      document.getElementById('home-extra-content').classList.remove('hidden');
+      document.getElementById('breadcrumb').classList.add('hidden');
+      document.getElementById('crumb1').classList.add('hidden');
+      document.getElementById('crumbSubDept').classList.add('hidden');
+      document.getElementById('crumbYear').classList.add('hidden');
+      document.getElementById('crumb2').classList.add('hidden');
+    }
+
+    function openPdfModal(url, title) {
+      document.getElementById('pdfIframe').src = url;
+      document.getElementById('pdfModalTitle').innerText = title;
+      document.getElementById('pdfModal').classList.remove('hidden');
+      document.getElementById('pdfModal').classList.add('flex');
+    }
+
+    function closePdfPreview() {
+      document.getElementById('pdfModal').classList.add('hidden');
+      document.getElementById('pdfIframe').src = '';
+    }
+
+    function openUploadModal() {
+      document.getElementById('uploadModal').classList.remove('hidden');
+      document.getElementById('uploadModal').classList.add('flex');
+    }
+
+    function closeUploadModal() {
+      document.getElementById('uploadModal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
